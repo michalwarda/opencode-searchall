@@ -1,0 +1,10 @@
+node_modules
+.DS_Store
+*.log
+
+# Recording scratch and output: frames, the demo database, the rendered videos, and the styles and fonts copied
+# out of the installed OpenCode app
+promo/.work
+promo/out
+promo/stage/dist
+promo/stage/public/app
