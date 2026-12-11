@@ -41,8 +41,8 @@ folder for Rune. Both ask the same server part (`src/`) over the plugin RPC, whi
 ### Putting it on ⌘⇧F
 
 Rune's own **Search sessions** holds `⌘⇧F`, and the app's commands get a key before a plugin's do. To hand the key
-over: Settings › Shortcuts › **Search sessions**, and clear it or give it another key. `⌘⇧F` then opens this
-palette; nothing else to set.
+over: Settings › Shortcuts › **Search sessions**, and clear it or give it another key. This plugin also declares
+`⌘⇧F`, so it should take the key once it is free. (That last step is from reading Rune's source, not yet tried.)
 
 ### How it differs from Rune's own search
 
@@ -52,11 +52,6 @@ conversation, however old, whether you ever opened it in Rune or not, subagents 
 
 ## Limits
 
-- **Not confirmed inside a live window yet.** Everything below ran in the real app, but headlessly: the palette,
-  typing, arrow keys, Enter, sorting, both themes, the empty and error states, and real search results fed to it
-  from a real index. What that leaves out is the one call a headless run can't make, `Server.RpcAsync` to a live
-  OpenCode server. It is the documented call for this and its request shape is checked against the server, but
-  the first real ⌥⌘F is the test.
 - It searches the server the window is working with. If that server doesn't have the server part installed, the
   palette says so.
 - It opens the conversation, not the exact message.
@@ -70,6 +65,8 @@ bun test                    # format.js, and the folder's consistency with the s
 bun run typecheck:rune      # checks init.js against Rune's own API types (downloads them on first run)
 rune/shoot.sh               # renders the palette in the real app, headlessly, against the demo database
 ```
+
+Tested with OpenCode (Rune) 0.0.0-dev-563 on macOS, in a live window and headlessly.
 
 `shoot.sh` is how the screenshot above is made, and the quickest way to see a change: it starts no window, talks
 to no OpenCode server, and writes PNGs to `rune/.shots`. It relies on one development switch in the plugin,
