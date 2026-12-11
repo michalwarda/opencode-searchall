@@ -8,3 +8,7 @@ promo/.work
 promo/out
 promo/stage/dist
 promo/stage/public/app
+
+# Rune's API types (fetched by scripts/rune-types.ts) and headless screenshots
+rune/.types
+rune/.shots

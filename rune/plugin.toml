@@ -1,0 +1,8 @@
+id = "searchall"
+name = "Search all conversations"
+version = "0.1.0"
+contract = "1.15"
+description = "Search everything you and your agents said, in every conversation and every folder"
+authors = ["Michał Warda"]
+homepage = "https://github.com/michalwarda/opencode-searchall"
+license = "MIT"

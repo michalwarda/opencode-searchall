@@ -10,6 +10,13 @@ name anymore.
 
 This plugin searches the conversations themselves.
 
+It works in both desktop apps:
+
+| App | Opens with | Setup |
+|---|---|---|
+| OpenCode Desktop | `⌘⇧F` | One line in `opencode.json`, below |
+| OpenCode (Rune) | `⌥⌘F` | The same line, plus one folder: see [rune/README.md](rune/README.md) |
+
 ## Install
 
 Add it to `~/.config/opencode/opencode.json`:
@@ -20,9 +27,14 @@ Add it to `~/.config/opencode/opencode.json`:
 }
 ```
 
-That's it. OpenCode installs the package, and the first index builds in the background.
+That's it for OpenCode Desktop. OpenCode installs the package, and the first index builds in the background.
+
+OpenCode (Rune) needs the same line, and its own half of the plugin in Rune's plugin folder:
+[rune/README.md](rune/README.md).
 
 ## Use
+
+In OpenCode Desktop:
 
 | | |
 |---|---|
@@ -75,8 +87,10 @@ The server part keeps a separate SQLite FTS5 index with the trigram tokenizer, w
 fast. The first run walks every conversation in small chunks so the OpenCode server stays responsive. After that,
 each search first picks up messages written since the last one, including replies that were still streaming.
 
-The desktop part is a command palette built with OpenCode's GUI plugin API. It talks to the server part over the
-plugin RPC, so the same search is available to other clients.
+The desktop part is a command palette that talks to the server part over the plugin RPC. There are two of them,
+because the two apps have different plugin systems: `src/gui.tsx` for OpenCode Desktop's GUI plugin API, and
+`rune/` for OpenCode (Rune)'s native one. The index, the search and the previews are the server's, so both show
+the same results.
 
 The index lives at `$XDG_CACHE_HOME/opencode-searchall/index.db` (`~/.cache/…` by default). Delete it, or run
 **Rebuild conversation search index** from the command palette, and it builds again.
@@ -120,7 +134,7 @@ Things you should know before you install it:
   changes the storage layout can break indexing until the plugin is updated. It cannot damage your data: the
   database is opened read-only.
 - **It opens the conversation, not the exact message.** The plugin API has no scroll-to-message.
-- **Tested on macOS** with OpenCode Desktop 2.4.2. On other systems, set `source` if your database lives somewhere
+- **Tested on macOS** with OpenCode Desktop 2.4.2 and OpenCode (Rune) 0.0.0-dev-563. On other systems, set `source` if your database lives somewhere
   else.
 - **The GUI plugin API is experimental.** The palette restyles the app's dialog frame; if a future version changes
   that markup, the window falls back to the standard dialog with a title bar.
@@ -132,6 +146,7 @@ Things you should know before you install it:
 bun install
 bun test            # indexes a fictional database and searches it
 bun run typecheck
+bun run typecheck:rune
 bun run dev         # rebuilds the desktop bundle on change; the app reloads it
 bun src/cli.ts some words
 ```
@@ -149,6 +164,7 @@ Point OpenCode at your checkout while you work on it:
 | `src/rpc.ts` | RPC contract shared by server and desktop |
 | `src/gui.tsx` | Desktop part: the palette |
 | `src/cli.ts` | Terminal search on the same index |
+| `rune/` | The palette for OpenCode (Rune). See [rune/README.md](rune/README.md) |
 | `dist/gui-experimental.cjs` | The built desktop bundle. Committed, so a checkout works as a plugin without a build |
 | `test/` | Tests, and the fictional database they and the videos run on |
 | `promo/` | The recorder behind the demo GIF and the launch videos. See [promo/README.md](promo/README.md) |

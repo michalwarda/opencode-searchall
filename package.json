@@ -3,11 +3,12 @@
   "name": "opencode-searchall",
   "version": "0.1.0",
   "type": "module",
-  "description": "Search everything you and your agents said in OpenCode. Full-text search across every conversation, in every folder, for OpenCode Desktop.",
+  "description": "Search everything you and your agents said in OpenCode. Full-text search across every conversation, in every folder, for OpenCode Desktop and OpenCode (Rune).",
   "keywords": [
     "opencode",
     "opencode-plugin",
     "opencode-desktop",
+    "opencode-rune",
     "search",
     "full-text-search",
     "conversations",
@@ -30,6 +31,11 @@
   "files": [
     "src",
     "dist",
+    "rune/plugin.toml",
+    "rune/*.js",
+    "rune/locales",
+    "rune/README.md",
+    "scripts/install-rune.ts",
     "README.md",
     "LICENSE"
   ],
@@ -37,8 +43,11 @@
     "build": "vite build",
     "dev": "vite build --watch",
     "typecheck": "tsc --noEmit",
+    "typecheck:rune": "test -f rune/.types/opencode.d.ts || bun scripts/rune-types.ts; tsc -p rune/tsconfig.json",
     "test": "bun test",
     "search": "bun src/cli.ts",
+    "rune:install": "bun scripts/install-rune.ts",
+    "rune:uninstall": "bun scripts/install-rune.ts --uninstall",
     "promo": "promo/render.sh",
     "prepublishOnly": "bun run typecheck && bun test && vite build"
   },

@@ -23,6 +23,7 @@
     "src",
     "test",
     "promo",
+    "scripts",
     "vite.config.ts"
   ],
   "exclude": [
